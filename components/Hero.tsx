@@ -55,7 +55,7 @@ export function Hero() {
           <p className="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
             A done-for-you AI Second Brain OS for marketing agencies. Every SOP,
             client detail, and process — out of your team&apos;s heads and into
-            one system you can actually search.
+            one AI system you can actually search.
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
