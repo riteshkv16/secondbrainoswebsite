@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #0b0c0f;
+  --text: #ecedf1;
+  --muted: #8a8f9a;
+  --gold: #f2bc4e;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Selection */
+::selection {
+  background: rgba(242, 188, 78, 0.85);
+  color: #0b0c0f;
+}
+
+/* Focus visibility floor */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Utility layer */
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-content px-6 md:px-8;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.28em] text-gold;
+  }
+
+  .hair {
+    @apply border-white/[0.08];
+  }
+
+  /* Fine engineering grid used as ambient texture on dark sections */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 font-medium text-ink transition-transform duration-200 hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 font-medium text-text transition-colors duration-200 hover:border-white/40 hover:bg-white/[0.03];
+  }
+
+  .glow {
+    box-shadow: 0 0 0 1px rgba(242, 188, 78, 0.14), 0 24px 80px -24px rgba(242, 188, 78, 0.22);
+  }
+}
+
+/* Radial spotlight behind the hero */
+.hero-glow {
+  background: radial-gradient(
+    60% 55% at 50% 0%,
+    rgba(242, 188, 78, 0.14) 0%,
+    rgba(242, 188, 78, 0.04) 32%,
+    transparent 66%
+  );
+}
